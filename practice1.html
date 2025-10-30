@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Callback + Promise + then/catch + async/await</title>
+</head>
+<body>
+  <h2>Callback + Promise + then/catch + async/await Example</h2>
+  <p>Check the console for output</p>
+
+  <script>
+    
+    function processUserInput(callback) {
+      let name = prompt("Enter your name:");
+      callback(name);
+    }
+
+    function greetUser(name) {
+      console.log(" Hello, " + name + "! Welcome!");
+    }
+
+
+    function nameCheckPromise(name) {
+      return new Promise((resolve, reject) => {
+        setTimeout(() => {
+          if (name && name.trim() !== "") {
+            resolve(" Name received successfully: " + name);
+          } else {
+            reject(" Error: Name cannot be empty!");
+          }
+        }, 1000);
+      });
+    }
+
+    function handleWithThenCatch(name) {
+      nameCheckPromise(name)
+        .then(message => console.log("Using .then(): " + message))
+        .catch(error => console.error("Using .catch(): " + error));
+    }
+
+    
+    async function handleWithAsyncAwait(name) {
+      try {
+        const result = await nameCheckPromise(name);
+        console.log("Using async/await: " + result);
+      } catch (error) {
+        console.error("Using async/await: " + error);
+      }
+    }
+
+    
+    processUserInput(function(name) {
+      greetUser(name);
+
+      
+      handleWithThenCatch(name);
+
+      
+      handleWithAsyncAwait(name);
+    });
+  </script>
+</body>
+</html>
